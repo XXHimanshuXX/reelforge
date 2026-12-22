@@ -39,7 +39,8 @@ Three rules it is built around:
 ## Make your own reel in 4 steps (all in the browser)
 
 1. Open the repo and go to **Actions -> Render reel -> Run workflow -> Run workflow**.
-2. Wait ~2-4 minutes. The run renders, uploads an artifact, and refreshes the release.
+2. Wait under a minute. Measured on the first real run: 42 s end-to-end, of which
+   17.4 s was the actual 546-frame render. It then uploads an artifact and refreshes the release.
 3. Download the MP4 from **Releases -> Latest cloud-rendered reel**, or from the run's
    **Artifacts** section.
 4. Want different words? Open `engine/reel.json` on github.com, hit the pencil icon,
@@ -107,7 +108,7 @@ Measured from a real GitHub Actions run of this repo:
 | Audio | AAC-LC, 48 kHz stereo, synthesized (no third-party samples) |
 | Duration | ~18 s (6 scenes, editable) |
 | Watermark | None |
-| Render time | ~2-4 min on a standard 4-core runner |
+| Render time | 17.4 s measured on a standard `ubuntu-latest` runner (42 s whole workflow) |
 | Cost | 0 |
 
 ---
@@ -118,8 +119,9 @@ Measured from a real GitHub Actions run of this repo:
   GitHub documents that these are free and consume no included minutes
   ([billing docs](https://docs.github.com/en/billing/concepts/product-billing/github-actions)).
   ReelForge deliberately uses only `ubuntu-latest` and never larger runners.
-- A job is capped at 6 hours; this one is capped at 20 minutes. A ~18 s reel uses
-  roughly 1-3% of the monthly allowance you would otherwise have on a private repo.
+- A job is capped at 6 hours; this one is capped at 20 minutes. A single run takes
+  about 42 seconds, so even a month of daily renders would cost a tiny fraction of a
+  private repo's free allowance - and on a public repo it costs none of it.
 - If you fork it and make the fork **private**, your minutes are metered. Keep it public.
 - No secrets are required. The workflow uses the automatic `GITHUB_TOKEN`.
 - Artifacts are kept 30 days; the release asset is overwritten on every run and stays.
