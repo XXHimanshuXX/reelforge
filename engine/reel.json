@@ -1,0 +1,66 @@
+{
+  "brand": "REELFORGE",
+  "tagline": "MAKE LOUD THINGS. KEEP YOUR PC COLD.",
+  "handle": "GITHUB.COM/XXHIMANSHUXX/REELFORGE",
+  "palette": {
+    "bg": "#0B0B0C",
+    "ink": "#0A0A0B",
+    "text": "#F5F1E8",
+    "dim": "#7E7E86",
+    "accent": "#C8FF3D",
+    "accent2": "#FF5C35"
+  },
+  "video": { "width": 1080, "height": 1920, "fps": 30 },
+  "audio": "synth",
+  "scenes": [
+    {
+      "kicker": "A CLOUD-RENDERED MANIFESTO",
+      "duration": 3.0,
+      "size": 300,
+      "leading": 0.94,
+      "stagger": 0.1,
+      "lines": ["MAKE", "LOUD", "THINGS."]
+    },
+    {
+      "kicker": "NO GPU. NO INSTALL. NO EXCUSES.",
+      "duration": 2.9,
+      "size": 300,
+      "leading": 0.94,
+      "stagger": 0.1,
+      "lines": ["ZERO", "LOCAL", { "text": "RENDER.", "accent": true }]
+    },
+    {
+      "kicker": "EDIT ONE FILE. PUSH. DONE.",
+      "duration": 3.1,
+      "size": 235,
+      "leading": 0.98,
+      "stagger": 0.11,
+      "lines": ["YOU CLICK.", "THE CLOUD", { "text": "RENDERS.", "accent": true }]
+    },
+    {
+      "kicker": "THE OUTPUT / SPEC SHEET",
+      "duration": 2.8,
+      "size": 205,
+      "leading": 1.04,
+      "stagger": 0.09,
+      "lines": ["1080 × 1920", { "text": "30 FPS", "accent": true }, "H.264 + AAC"]
+    },
+    {
+      "kicker": "PUBLIC REPO. STANDARD RUNNERS. NO CARD.",
+      "duration": 3.0,
+      "size": 300,
+      "leading": 0.94,
+      "stagger": 0.1,
+      "lines": ["THE BILL", "IS", { "text": "ZERO.", "accent": true }]
+    },
+    {
+      "kicker": "GITHUB.COM/XXHIMANSHUXX/REELFORGE",
+      "duration": 3.4,
+      "size": 268,
+      "leading": 0.96,
+      "stagger": 0.1,
+      "lines": ["FORK IT.", "BREAK IT.", { "text": "OWN IT.", "accent": true }]
+    }
+  ]
+}
+

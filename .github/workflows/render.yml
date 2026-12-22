@@ -1,0 +1,91 @@
+name: Render reel
+
+# Press "Run workflow" and GitHub's machines build the MP4.
+# Nothing is rendered on your computer: this job runs on a standard
+# GitHub-hosted ubuntu-latest runner, which is free for public repos.
+
+on:
+  workflow_dispatch:
+    inputs:
+      crf:
+        description: "Quality (lower = bigger file, 16-28)"
+        required: false
+        default: "19"
+  push:
+    branches: [main]
+    paths:
+      - "engine/reel.json"
+      - "engine/render.py"
+      - ".github/workflows/render.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    name: Render 1080x1920 MP4
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pillow numpy
+
+      - name: Ensure ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+
+      - name: Render
+        env:
+          CRF: ${{ inputs.crf || '19' }}
+        run: |
+          python engine/render.py \
+            --config engine/reel.json \
+            --out out/reelforge-reel.mp4 \
+            --crf "$CRF" \
+            --preset medium
+
+      - name: Inspect output
+        run: |
+          ls -lh out/
+          ffprobe -v error -show_entries \
+            format=duration,size,bit_rate:stream=codec_name,width,height,r_frame_rate,pix_fmt \
+            -of default=noprint_wrappers=1 out/reelforge-reel.mp4
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: reelforge-reel
+          path: out/reelforge-reel.mp4
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish to Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view preview --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            || gh release create preview \
+                 --repo "$GITHUB_REPOSITORY" \
+                 --title "Latest cloud-rendered reel" \
+                 --notes "Rendered by GitHub Actions run $GITHUB_RUN_NUMBER on a standard ubuntu-latest runner. Free, forever, on a public repo."
+          gh release upload preview out/reelforge-reel.mp4 \
+            --repo "$GITHUB_REPOSITORY" --clobber
+          echo "### Download: https://github.com/$GITHUB_REPOSITORY/releases/download/preview/reelforge-reel.mp4" >> "$GITHUB_STEP_SUMMARY"
